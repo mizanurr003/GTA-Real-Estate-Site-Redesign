@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative RB - Premier Real Estate Brokerage | GTA Residential & Commercial Properties</title>
+    <meta name="description" content="Leading real estate brokerage serving Greater Toronto Area. Expert residential and commercial property services with advanced investment analysis tools.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        .hero-bg {
+            background-image: url('https://readdy.ai/api/search-image?query=Modern%20luxury%20real%20estate%20office%20interior%20with%20floor-to-ceiling%20windows%20overlooking%20Toronto%20skyline%2C%20professional%20contemporary%20design%20with%20clean%20lines%2C%20natural%20lighting%2C%20sophisticated%20furniture%2C%20marble%20surfaces%2C%20glass%20elements%2C%20urban%20cityscape%20view%2C%20premium%20architectural%20photography%20style%2C%20high-end%20commercial%20space&width=1920&height=1080&seq=hero-bg&orientation=landscape');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .calculator-container {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .property-card {
+            transition: all 0.3s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #2563eb;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(30, 64, 175, 0.05) 100%);
+        }
+
+        .stats-counter {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+    <nav class="mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            
+            <!-- Logo -->
+            <div class="flex items-center">
+                <a href="#home">
+                    <img src="your-logo.png" alt="Creative RB Logo" class="h-12 w-auto">
+                </a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-8">
+                    <a href="#home" class="nav-link text-gray-900 px-3 py-2 text-sm font-medium">Home</a>
+                    <a href="#residential" class="nav-link text-gray-900 px-3 py-2 text-sm font-medium">Residential</a>
+                    <a href="#commercial" class="nav-link text-gray-900 px-3 py-2 text-sm font-medium">Commercial</a>
+                    <a href="#calculator" class="nav-link text-gray-900 px-3 py-2 text-sm font-medium">Investment Tools</a>
+                    <a href="#about" class="nav-link text-gray-900 px-3 py-2 text-sm font-medium">About</a>
+                    <a href="#contact" class="nav-link text-gray-900 px-3 py-2 text-sm font-medium">Contact</a>
+                </div>
+            </div>
+
+            <!-- Desktop Button -->
+            <div class="hidden md:block">
+                <button class="bg-primary text-white px-6 py-2 !rounded-button text-sm font-medium hover:bg-secondary transition-colors whitespace-nowrap">
+                    Get Started
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="w-8 h-8 flex items-center justify-center text-gray-900">
+                    <i class="ri-menu-line ri-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-900">Home</a>
+                <a href="#residential" class="block px-3 py-2 text-base font-medium text-gray-900">Residential</a>
+                <a href="#commercial" class="block px-3 py-2 text-base font-medium text-gray-900">Commercial</a>
+                <a href="#calculator" class="block px-3 py-2 text-base font-medium text-gray-900">Investment Tools</a>
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-900">About</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-900">Contact</a>
+                <button class="w-full mt-4 bg-primary text-white px-6 py-2 !rounded-button text-sm font-medium whitespace-nowrap">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+    <main>
+        <section id="home" class="hero-bg relative min-h-screen flex items-center">
+            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent"></div>
+            <div class="relative w-full mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl">
+                    <h1 class="text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+                        Premier Real Estate
+                        <span class="text-primary">Solutions</span> in the GTA
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Expert residential and commercial property services with cutting-edge investment analysis tools. Your trusted partner in Greater Toronto Area real estate.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-primary text-white px-8 py-4 !rounded-button text-lg font-medium hover:bg-secondary transition-colors whitespace-nowrap">
+                            Explore Properties
+                        </button>
+                        <button class="border-2 border-primary text-primary px-8 py-4 !rounded-button text-lg font-medium hover:bg-primary hover:text-white transition-colors whitespace-nowrap">
+                            Investment Calculator
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="stats-counter text-4xl font-bold text-primary mb-2">2,500+</div>
+                        <div class="text-gray-600">Properties Sold</div>
+                    </div>
+                    <div>
+                        <div class="stats-counter text-4xl font-bold text-primary mb-2">$1.2B+</div>
+                        <div class="text-gray-600">Transaction Volume</div>
+                    </div>
+                    <div>
+                        <div class="stats-counter text-4xl font-bold text-primary mb-2">15+</div>
+                        <div class="text-gray-600">Years Experience</div>
+                    </div>
+                    <div>
+                        <div class="stats-counter text-4xl font-bold text-primary mb-2">98%</div>
+                        <div class="text-gray-600">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Comprehensive real estate solutions tailored for both residential buyers and commercial investors across the Greater Toronto Area.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div id="residential" class="service-card p-8 rounded-2xl">
+                        <div class="w-16 h-16 flex items-center justify-center bg-primary text-white rounded-xl mb-6">
+                            <i class="ri-home-4-line ri-2x"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Residential Services</h3>
+                        <p class="text-gray-600 mb-6">
+                            From first-time homebuyers to luxury estates, we provide personalized service to help you find your perfect home in the GTA.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center text-gray-700">
+                                <div class="w-5 h-5 flex items-center justify-center mr-3">
+                                    <i class="ri-check-line text-primary"></i>
+                                </div>
+                                Buyer & Seller Representation
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <div class="w-5 h-5 flex items-center justify-center mr-3">
+                                    <i class="ri-check-line text-primary"></i>
+                                </div>
+                                Market Analysis & Pricing
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <div class="w-5 h-5 flex items-center justify-center mr-3">
+                                    <i class="ri-check-line text-primary"></i>
+                                </div>
+                                Neighbourhood Expertise
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <div class="w-5 h-5 flex items-center justify-center mr-3">
+                                    <i class="ri-check-line text-primary"></i>
+                                </div>
+                                Mortgage & Financing Support
+                            </li>
+                        </ul>
+                        <button class="bg-primary text-white px-6 py-3 !rounded-button font-medium hover:bg-secondary transition-colors whitespace-nowrap">
+                            Explore Residential
+                        </button>
+                    </div>
+
+                    <div id="commercial" class="service-card p-8 rounded-2xl">
+                        <div class="w-16 h-16 flex items-center justify-center bg-secondary text-white rounded-xl mb-6">
+                            <i class="ri-building-line ri-2x"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Commercial Investment</h3>
+                        <p class="text-gray-600 mb-6">
+                            Strategic commercial real estate solutions with advanced investment analysis tools for savvy investors and businesses.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center text-gray-700">
+                                <div class="w-5 h-5 flex items-center justify-center mr-3">
+                                    <i class="ri-check-line text-secondary"></i>
+                                </div>
+                                Investment Property Analysis
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <div class="w-5 h-5 flex items-center justify-center mr-3">
+                                    <i class="ri-check-line text-secondary"></i>
+                                </div>
+                                Portfolio Management
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <div class="w-5 h-5 flex items-center justify-center mr-3">
+                                    <i class="ri-check-line text-secondary"></i>
+                                </div>
+                                Market Research & Due Diligence
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <div class="w-5 h-5 flex items-center justify-center mr-3">
+                                    <i class="ri-check-line text-secondary"></i>
+                                </div>
+                                ROI & Cap Rate Analysis
+                            </li>
+                        </ul>
+                        <button class="bg-secondary text-white px-6 py-3 !rounded-button font-medium hover:bg-primary transition-colors whitespace-nowrap">
+                            Explore Commercial
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">Investment Analysis Calculator</h2>
+                    <p class="text-xl text-gray-600">
+                        Calculate IRR, ROI, and Cap Rate in real-time to make informed investment decisions.
+                    </p>
+                </div>
+
+                <div class="calculator-container rounded-2xl p-8 border border-gray-200">
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Property Details</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Purchase Price ($)</label>
+                                    <input type="number" id="purchasePrice" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="750,000" value="750000">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Down Payment ($)</label>
+                                    <input type="number" id="downPayment" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="150,000" value="150000">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Annual Rental Income ($)</label>
+                                    <input type="number" id="rentalIncome" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="36,000" value="36000">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Annual Operating Expenses ($)</label>
+                                    <input type="number" id="expenses" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="8,000" value="8000">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Interest Rate (%)</label>
+                                    <input type="number" id="interestRate" step="0.1" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="5.5" value="5.5">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Loan Term (years)</label>
+                                    <input type="number" id="loanTerm" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="25" value="25">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Investment Analysis</h3>
+                            <div class="space-y-6">
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-gray-600">Cap Rate</span>
+                                        <span id="capRate" class="text-2xl font-bold text-primary">3.73%</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500">Net Operating Income / Purchase Price</p>
+                                </div>
+
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-gray-600">Cash-on-Cash ROI</span>
+                                        <span id="cashROI" class="text-2xl font-bold text-secondary">8.67%</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500">Annual Cash Flow / Initial Investment</p>
+                                </div>
+
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-gray-600">Monthly Cash Flow</span>
+                                        <span id="cashFlow" class="text-2xl font-bold text-green-600">$1,083</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500">Rental Income - All Expenses</p>
+                                </div>
+
+                                <div class="bg-white p-6 rounded-xl border border-gray-200">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-gray-600">Total Monthly Payment</span>
+                                        <span id="monthlyPayment" class="text-2xl font-bold text-gray-900">$2,917</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500">Principal + Interest + Expenses</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 flex gap-4">
+                                <button class="flex-1 bg-primary text-white px-6 py-3 !rounded-button font-medium hover:bg-secondary transition-colors whitespace-nowrap">
+                                    Save Analysis
+                                </button>
+                                <button class="flex-1 border-2 border-primary text-primary px-6 py-3 !rounded-button font-medium hover:bg-primary hover:text-white transition-colors whitespace-nowrap">
+                                    Print Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">Featured Properties</h2>
+                    <p class="text-xl text-gray-600">
+                        Discover premium residential and commercial opportunities in the GTA.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="property-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                        <div class="h-64 bg-gray-200 relative overflow-hidden">
+                            <img src="https://readdy.ai/api/search-image?query=Luxury%20modern%20Toronto%20condo%20with%20floor-to-ceiling%20windows%2C%20downtown%20skyline%20view%2C%20contemporary%20interior%20design%2C%20sleek%20kitchen%2C%20hardwood%20floors%2C%20premium%20finishes%2C%20urban%20living%20space%2C%20sophisticated%20architecture%2C%20natural%20lighting%2C%20high-end%20residential%20property&width=400&height=300&seq=prop1&orientation=landscape"
+                                alt="Luxury Downtown Condo" class="w-full h-full object-cover object-top">
+                            <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Residential
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Luxury Downtown Condo</h3>
+                            <p class="text-gray-600 mb-4">King Street West, Toronto</p>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-2xl font-bold text-primary">$1,250,000</span>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <span>2 bed</span>
+                                    <span class="mx-2">•</span>
+                                    <span>2 bath</span>
+                                    <span class="mx-2">•</span>
+                                    <span>1,200 sqft</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-primary text-white py-3 !rounded-button font-medium hover:bg-secondary transition-colors whitespace-nowrap">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="property-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                        <div class="h-64 bg-gray-200 relative overflow-hidden">
+                            <img src="https://readdy.ai/api/search-image?query=Modern%20commercial%20office%20building%20in%20Toronto%20financial%20district%2C%20glass%20facade%2C%20contemporary%20architecture%2C%20professional%20business%20environment%2C%20urban%20commercial%20real%20estate%2C%20investment%20property%2C%20sleek%20exterior%20design%2C%20downtown%20location%2C%20high-rise%20structure&width=400&height=300&seq=prop2&orientation=landscape"
+                                alt="Commercial Office Building" class="w-full h-full object-cover object-top">
+                            <div class="absolute top-4 left-4 bg-secondary text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Commercial
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Prime Office Building</h3>
+                            <p class="text-gray-600 mb-4">Financial District, Toronto</p>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-2xl font-bold text-secondary">$8,500,000</span>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <span>Cap Rate: 5.2%</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-secondary text-white py-3 !rounded-button font-medium hover:bg-primary transition-colors whitespace-nowrap">
+                                View Analysis
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="property-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                        <div class="h-64 bg-gray-200 relative overflow-hidden">
+                            <img src="https://readdy.ai/api/search-image?query=Elegant%20suburban%20family%20home%20in%20Mississauga%20with%20manicured%20landscaping%2C%20traditional%20architecture%2C%20spacious%20driveway%2C%20mature%20trees%2C%20residential%20neighborhood%2C%20premium%20single-family%20house%2C%20well-maintained%20exterior%2C%20Canadian%20suburban%20living&width=400&height=300&seq=prop3&orientation=landscape"
+                                alt="Family Home Mississauga" class="w-full h-full object-cover object-top">
+                            <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">
+                                Residential
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Family Home</h3>
+                            <p class="text-gray-600 mb-4">Mississauga, ON</p>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-2xl font-bold text-primary">$950,000</span>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <span>4 bed</span>
+                                    <span class="mx-2">•</span>
+                                    <span>3 bath</span>
+                                    <span class="mx-2">•</span>
+                                    <span>2,400 sqft</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-primary text-white py-3 !rounded-button font-medium hover:bg-secondary transition-colors whitespace-nowrap">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <button class="bg-gray-900 text-white px-8 py-4 !rounded-button text-lg font-medium hover:bg-gray-800 transition-colors whitespace-nowrap">
+                        View All Properties
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">Market Insights</h2>
+                    <p class="text-xl text-gray-600">
+                        Stay informed with the latest GTA real estate trends and market data.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Average Home Prices - GTA</h3>
+                        <div id="priceChart" style="height: 300px;"></div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Sales Volume by Property Type</h3>
+                        <div id="volumeChart" style="height: 300px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-4xl font-bold text-gray-900 mb-6">About Creative RB</h2>
+                        <p class="text-xl text-gray-600 mb-6">
+                            With over 15 years of experience in the Greater Toronto Area real estate market, Creative RB has established itself as a trusted partner for both residential and commercial property transactions.
+                        </p>
+                        <p class="text-gray-600 mb-8">
+                            Our team combines deep market knowledge with cutting-edge technology to provide unparalleled service. From first-time homebuyers to seasoned investors, we deliver personalized solutions that exceed expectations.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mb-3">
+                                    <i class="ri-award-line ri-lg"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900 mb-2">Award Winning</h4>
+                                <p class="text-sm text-gray-600">Top 1% of realtors in the GTA</p>
+                            </div>
+                            <div>
+                                <div class="w-12 h-12 flex items-center justify-center bg-secondary text-white rounded-lg mb-3">
+                                    <i class="ri-shield-check-line ri-lg"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900 mb-2">Trusted Expertise</h4>
+                                <p class="text-sm text-gray-600">Licensed professionals with proven track record</p>
+                            </div>
+                        </div>
+                        <button class="bg-primary text-white px-8 py-4 !rounded-button text-lg font-medium hover:bg-secondary transition-colors whitespace-nowrap">
+                            Meet Our Team
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <img src="https://readdy.ai/api/search-image?query=Professional%20real%20estate%20team%20in%20modern%20Toronto%20office%2C%20diverse%20group%20of%20experienced%20agents%20and%20brokers%2C%20business%20attire%2C%20confident%20poses%2C%20contemporary%20workspace%2C%20team%20collaboration%2C%20successful%20real%20estate%20professionals%2C%20office%20environment%20with%20city%20views&width=600&height=600&seq=team&orientation=squarish"
+                            alt="Creative RB Team" class="w-full rounded-2xl shadow-2xl object-cover object-top">
+                        <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-xl">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-primary">15+</div>
+                                <div class="text-sm text-gray-600">Years Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-white mb-4">Ready to Get Started?</h2>
+                    <p class="text-xl text-gray-300">
+                        Contact us today for a personalized consultation and market analysis.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-8">Get in Touch</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mr-4">
+                                    <i class="ri-phone-line ri-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white font-medium">(416) 555-0123</div>
+                                    <div class="text-gray-400 text-sm">Available 7 days a week</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mr-4">
+                                    <i class="ri-mail-line ri-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white font-medium">info@creativerb.ca</div>
+                                    <div class="text-gray-400 text-sm">Quick response guaranteed</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mr-4">
+                                    <i class="ri-map-pin-line ri-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white font-medium">123 Bay Street, Toronto, ON</div>
+                                    <div class="text-gray-400 text-sm">Financial District Office</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="John">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Smith">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Service Interest</label>
+                                <div class="relative">
+                                    <button type="button" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm text-left bg-white focus:ring-2 focus:ring-primary focus:border-transparent pr-8">
+                                        Select Service
+                                    </button>
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                        <i class="ri-arrow-down-s-line text-gray-400"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Tell us about your real estate needs..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white py-3 !rounded-button font-medium hover:bg-secondary transition-colors whitespace-nowrap">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+<footer class="bg-gray-900 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid md:grid-cols-4 gap-8">
+            
+            <!-- Logo & About -->
+            <div>
+                <a href="#home" class="block mb-4">
+                    <img src="your-logo.png" alt="Creative RB Logo" class="h-8 sm:h-10 md:h-12 w-auto">
+                </a>
+                <p class="text-gray-400 mb-4">
+                    Premier real estate brokerage serving the Greater Toronto Area with expertise in residential and commercial properties.
+                </p>
+                <div class="flex space-x-4">
+                    <div class="w-8 h-8 flex items-center justify-center bg-gray-800 text-gray-400 rounded-lg hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                        <i class="ri-facebook-fill"></i>
+                    </div>
+                    <div class="w-8 h-8 flex items-center justify-center bg-gray-800 text-gray-400 rounded-lg hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                        <i class="ri-twitter-fill"></i>
+                    </div>
+                    <div class="w-8 h-8 flex items-center justify-center bg-gray-800 text-gray-400 rounded-lg hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                        <i class="ri-linkedin-fill"></i>
+                    </div>
+                    <div class="w-8 h-8 flex items-center justify-center bg-gray-800 text-gray-400 rounded-lg hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                        <i class="ri-instagram-fill"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h4 class="text-white font-bold mb-4">Services</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition-colors">Residential Sales</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Commercial Investment</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Property Management</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Market Analysis</a></li>
+                </ul>
+            </div>
+
+            <!-- Areas -->
+            <div>
+                <h4 class="text-white font-bold mb-4">Areas</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition-colors">Toronto</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Mississauga</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Brampton</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Markham</a></li>
+                </ul>
+            </div>
+
+            <!-- Resources -->
+            <div>
+                <h4 class="text-white font-bold mb-4">Resources</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition-colors">Investment Calculator</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Market Reports</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Buyer's Guide</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Seller's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm">
+                © 2025 Creative RB. All rights reserved.
+            </p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</a>
+                <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script id="mobile-navigation">
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+
+    <script id="investment-calculator">
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = {
+                purchasePrice: document.getElementById('purchasePrice'),
+                downPayment: document.getElementById('downPayment'),
+                rentalIncome: document.getElementById('rentalIncome'),
+                expenses: document.getElementById('expenses'),
+                interestRate: document.getElementById('interestRate'),
+                loanTerm: document.getElementById('loanTerm')
+            };
+
+            const outputs = {
+                capRate: document.getElementById('capRate'),
+                cashROI: document.getElementById('cashROI'),
+                cashFlow: document.getElementById('cashFlow'),
+                monthlyPayment: document.getElementById('monthlyPayment')
+            };
+
+            function calculateInvestment() {
+                const purchasePrice = parseFloat(inputs.purchasePrice.value) || 0;
+                const downPayment = parseFloat(inputs.downPayment.value) || 0;
+                const annualRent = parseFloat(inputs.rentalIncome.value) || 0;
+                const annualExpenses = parseFloat(inputs.expenses.value) || 0;
+                const interestRate = parseFloat(inputs.interestRate.value) || 0;
+                const loanTerm = parseFloat(inputs.loanTerm.value) || 0;
+
+                const loanAmount = purchasePrice - downPayment;
+                const monthlyRate = interestRate / 100 / 12;
+                const numPayments = loanTerm * 12;
+
+                let monthlyMortgage = 0;
+                if (monthlyRate > 0 && numPayments > 0) {
+                    monthlyMortgage = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
+                }
+
+                const noi = annualRent - annualExpenses;
+                const capRate = purchasePrice > 0 ? (noi / purchasePrice) * 100 : 0;
+
+                const monthlyCashFlow = (annualRent / 12) - (annualExpenses / 12) - monthlyMortgage;
+                const annualCashFlow = monthlyCashFlow * 12;
+                const cashOnCashROI = downPayment > 0 ? (annualCashFlow / downPayment) * 100 : 0;
+
+                const totalMonthlyPayment = monthlyMortgage + (annualExpenses / 12);
+
+                outputs.capRate.textContent = capRate.toFixed(2) + '%';
+                outputs.cashROI.textContent = cashOnCashROI.toFixed(2) + '%';
+                outputs.cashFlow.textContent = '$' + monthlyCashFlow.toLocaleString('en-US', {
+                    maximumFractionDigits: 0
+                });
+                outputs.monthlyPayment.textContent = '$' + totalMonthlyPayment.toLocaleString('en-US', {
+                    maximumFractionDigits: 0
+                });
+            }
+
+            Object.values(inputs).forEach(input => {
+                input.addEventListener('input', calculateInvestment);
+            });
+
+            calculateInvestment();
+        });
+    </script>
+
+    <script id="charts-initialization">
+        document.addEventListener('DOMContentLoaded', function() {
+            const priceChart = echarts.init(document.getElementById('priceChart'));
+            const volumeChart = echarts.init(document.getElementById('volumeChart'));
+
+            const priceOption = {
+                animation: false,
+                grid: {
+                    top: 20,
+                    right: 20,
+                    bottom: 40,
+                    left: 60
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLabel: {
+                        formatter: '${value}K'
+                    }
+                },
+                series: [{
+                    data: [850, 875, 920, 945, 980, 1020, 1050, 1080, 1040, 1010, 980, 950],
+                    type: 'line',
+                    smooth: true,
+                    lineStyle: {
+                        color: 'rgba(87, 181, 231, 1)',
+                        width: 3
+                    },
+                    itemStyle: {
+                        color: 'rgba(87, 181, 231, 1)'
+                    },
+                    areaStyle: {
+                        color: {
+                            type: 'linear',
+                            x: 0,
+                            y: 0,
+                            x2: 0,
+                            y2: 1,
+                            colorStops: [{
+                                    offset: 0,
+                                    color: 'rgba(87, 181, 231, 0.1)'
+                                },
+                                {
+                                    offset: 1,
+                                    color: 'rgba(87, 181, 231, 0.01)'
+                                }
+                            ]
+                        }
+                    },
+                    showSymbol: false
+                }],
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    textStyle: {
+                        color: '#1f2937'
+                    }
+                }
+            };
+
+            const volumeOption = {
+                animation: false,
+                grid: {
+                    top: 20,
+                    right: 20,
+                    bottom: 40,
+                    left: 20
+                },
+                tooltip: {
+                    trigger: 'item',
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    textStyle: {
+                        color: '#1f2937'
+                    }
+                },
+                series: [{
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: {
+                        borderRadius: 8,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: false,
+                        position: 'center'
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            fontSize: '18',
+                            fontWeight: 'bold'
+                        }
+                    },
+                    labelLine: {
+                        show: false
+                    },
+                    data: [{
+                            value: 45,
+                            name: 'Condos',
+                            itemStyle: {
+                                color: 'rgba(87, 181, 231, 1)'
+                            }
+                        },
+                        {
+                            value: 30,
+                            name: 'Detached',
+                            itemStyle: {
+                                color: 'rgba(141, 211, 199, 1)'
+                            }
+                        },
+                        {
+                            value: 15,
+                            name: 'Townhouses',
+                            itemStyle: {
+                                color: 'rgba(251, 191, 114, 1)'
+                            }
+                        },
+                        {
+                            value: 10,
+                            name: 'Commercial',
+                            itemStyle: {
+                                color: 'rgba(252, 141, 98, 1)'
+                            }
+                        }
+                    ]
+                }]
+            };
+
+            priceChart.setOption(priceOption);
+            volumeChart.setOption(volumeOption);
+
+            window.addEventListener('resize', function() {
+                priceChart.resize();
+                volumeChart.resize();
+            });
+        });
+    </script>
+
+    <script id="smooth-scrolling">
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href^="#"]');
+
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
